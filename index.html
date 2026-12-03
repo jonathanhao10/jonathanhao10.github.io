@@ -118,6 +118,7 @@ p{margin:0 0 1em;max-width:66ch}
 .gbtn[aria-pressed=true]{background:var(--orange-ink)}
 .gbtn:focus-visible{outline:2px solid var(--orange-ink);outline-offset:3px}
 .gmsg{font:600 16px/1.4 var(--font-display);margin:0;min-height:1.4em}
+.play .watch{margin-top:var(--space-5);padding-top:var(--space-4);border-top:1px solid var(--rule);font-size:16px}
 @media (min-width:860px){.play .g{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--space-7);align-items:start}.gbox canvas{height:340px}}
 </style>
 <section class="sec play" id="break" aria-label="A quick game">
@@ -130,6 +131,7 @@ p{margin:0 0 1em;max-width:66ch}
       <div class="gbox"><canvas id="gc" tabindex="0" aria-label="Landing game. Hold space or press to add power."></canvas></div>
       <dl class="hud"><div><dt>Altitude</dt><dd id="hAlt">95 ft</dd></div><div><dt>Sink rate</dt><dd id="hVs">0 fpm</dd></div><div><dt>Best landing</dt><dd id="hBest">none yet</dd></div></dl>
       <div class="gctl"><button type="button" class="gbtn" id="gStart">Start approach</button><button type="button" class="gbtn" id="gPow" aria-pressed="false">Hold for power</button><p class="gmsg" id="gMsg" aria-live="polite">Ready when you are.</p></div>
+      <p class="watch">Or if you'd rather just sit back and watch, check out my virtual Blue Angels team flying a full demo on YouTube: <a class="tl" href="https://www.youtube.com/@DCSBlueAngels">youtube.com/@DCSBlueAngels</a></p>
     </figure>
   </div>
 </section>
