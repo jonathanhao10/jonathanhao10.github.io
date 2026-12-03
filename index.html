@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonathan Hao Portfolio</title>
+<meta name="description" content="Jonathan Hao: mechanical engineering student at UIUC and student pilot. Hardware design, manufacturing and test projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Design system: "Jonathan Hao" (shop-drawing style). Tokens mirror tokens.json in the design system.
+   VOICE calm, technical, editorial. IDEA an engineering drawing sheet. SIGNATURE dimension lines.
+   COLOUR paper / aluminum grounds, ink text, safety orange only for measurements and links.
+   TYPE Archivo (display, labels) + Source Serif 4 (reading) + JetBrains Mono (dimension labels only).
+   LAYOUT mobile first: one column, 12-col grid from 760px, 7/5 project spreads that alternate sides. */
+:root{
+  color-scheme:light;
+  --paper:#ffffff;--aluminum:#eef0f2;--ink:#111315;--graphite:#4b5258;--rule:#c9ced3;--orange:#ff4f00;--orange-ink:#b83800;
+  --font-display:Archivo,'Arial Narrow',Arial,sans-serif;--font-text:'Source Serif 4',Georgia,serif;--font-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:72px;--space-9:112px;--space-10:160px;
+  --radius-0:0;--radius-1:2px;
+  --dur-fast:150ms;--dur-base:280ms;--dur-draw:700ms;--ease-out:cubic-bezier(.2,.7,.2,1);
+  --gutter:max(var(--space-4),5vw);--g:var(--paper);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 var(--font-text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--orange-ink)}
+h1,h2,h3,h4{font-family:var(--font-display);margin:0;text-wrap:balance;letter-spacing:-.015em}
+h2{font-size:clamp(38px,5vw,56px);font-weight:800;line-height:1;letter-spacing:-.02em}
+p{margin:0 0 1em;max-width:66ch}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--gutter)}
+.sec{padding-block:64px}
+.alu{background:var(--aluminum);--g:var(--aluminum)}
+.label{font:600 14px/1.35 var(--font-display);color:var(--graphite)}
+.tl{font:600 17px/1.3 var(--font-display);color:var(--ink);text-decoration:none;padding-bottom:3px;background:linear-gradient(var(--orange),var(--orange)) 0 100%/0 2px no-repeat,linear-gradient(var(--rule),var(--rule)) 0 100%/100% 1px no-repeat;transition:background-size var(--dur-fast) var(--ease-out)}
+.tl:hover{background-size:100% 2px,100% 1px}
+:focus-visible{outline:2px solid var(--orange-ink);outline-offset:3px;border-radius:var(--radius-1)}
+/* DimensionLine */
+.dim{position:relative;height:18px;border-inline:1.5px solid var(--orange);display:grid;place-items:center;max-width:100%}
+.dim::before{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:var(--orange);transform-origin:50% 50%;transition:transform var(--dur-draw) var(--ease-out)}
+.dim::after{content:"";position:absolute;inset:0 1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8'%3E%3Cpath d='M0 4L10 0V8z' fill='%23ff4f00'/%3E%3C/svg%3E") left center/10px 8px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8'%3E%3Cpath d='M10 4L0 0V8z' fill='%23ff4f00'/%3E%3C/svg%3E") right center/10px 8px no-repeat;transition:opacity var(--dur-base) var(--ease-out) .35s}
+.dim span{position:relative;z-index:1;background:var(--g);padding:0 10px;font:500 13px/1 var(--font-mono);color:var(--orange-ink);white-space:nowrap}
+.js .dim:not(.in)::before{transform:scaleX(0)}
+.js .dim:not(.in)::after{opacity:0}
+@media (min-width:760px){.sec{padding-block:var(--space-9)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.nav .me{font:800 18px/1 var(--font-display);color:var(--ink);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
+.nav ul a{display:block;padding:10px 8px;font:600 14px/1 var(--font-display);color:var(--graphite);text-decoration:none;white-space:nowrap;transition:color var(--dur-fast)}
+.nav ul a:hover{color:var(--ink)}
+@media (max-width:600px){.nav .me{display:none}.nav .wrap{justify-content:center}}
+</style>
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a class="me" href="#top">Jonathan Hao</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#internships">Internships</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<style>
+.hero{padding-top:clamp(40px,8vw,104px)}
+.hero h1{font-size:clamp(56px,11.5vw,128px);font-weight:800;line-height:.88;letter-spacing:-.035em}
+.nm{display:inline-block;max-width:100%}
+.hero .dim{margin-top:18px}
+.hrow{display:grid;gap:var(--space-5);margin:var(--space-6) 0 var(--space-7)}
+.hrow p{font-size:clamp(19px,2vw,21px);line-height:1.5;margin:0;max-width:36ch}
+.hl{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
+.band{margin:0;position:relative;overflow:hidden;background:var(--aluminum)}
+.band img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%}
+.band figcaption{position:absolute;right:var(--gutter);bottom:12px;font:600 13px/1.3 var(--font-display);color:var(--paper);background:rgba(17,19,21,.72);padding:4px 8px}
+@media (min-width:760px){.hrow{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end}.hl{justify-content:flex-end}.band img{aspect-ratio:21/8}}
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="nm"><h1>Jonathan Hao</h1><div class="dim"><span>31 logged flight hours</span></div></div>
+    <div class="hrow">
+      <p>I'm a sophomore in Mechanical Engineering at UIUC and a student pilot. I want to build aircraft that I'd be excited to fly.</p>
+      <div class="hl"><a class="tl" href="#projects">See the projects ↓</a><a class="tl" href="mailto:jonathanhao100@gmail.com">Email me</a></div>
+    </div>
+  </div>
+  <figure class="band"><img src="img/hero-band.jpg" alt="Jonathan holding the vacuum gripper he designed at Lanco Integrated" data-zoom><figcaption>Lift testing my vacuum gripper at Lanco</figcaption></figure>
+</header>
+
+<style>
+.play{border-top:1px solid var(--rule)}
+.play .g{display:grid;gap:var(--space-6)}
+.play h2{font-size:clamp(30px,3.6vw,40px)}
+.play p{margin:var(--space-4) 0 0}
+.play .hi{margin-top:0;font-size:clamp(19px,2vw,21px);line-height:1.5}
+.play .how{font-size:16px;color:var(--graphite)}
+.game{margin:0}
+.gbox{position:relative;background:var(--aluminum);border:1.5px solid var(--ink)}
+.gbox canvas{display:block;width:100%;height:300px;touch-action:none;cursor:pointer}
+.gbox canvas:focus-visible{outline:2px solid var(--orange-ink);outline-offset:3px}
+.hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--ink);border-top:0}
+.hud div{padding:10px 14px;border-left:1px solid var(--rule)}
+.hud div:first-child{border-left:0}
+.hud dt{font:600 13px/1.3 var(--font-display);color:var(--graphite)}
+.hud dd{margin:2px 0 0;font:700 20px/1.2 var(--font-display);white-space:nowrap;font-variant-numeric:tabular-nums}
+.gctl{display:flex;gap:12px 20px;flex-wrap:wrap;align-items:center;margin-top:var(--space-4)}
+.gbtn{all:unset;cursor:pointer;font:700 16px/1 var(--font-display);color:var(--paper);background:var(--ink);padding:14px 18px;border-radius:var(--radius-0);user-select:none;-webkit-user-select:none;touch-action:none}
+.gbtn:hover{background:#2a2e33}
+.gbtn[aria-pressed=true]{background:var(--orange-ink)}
+.gbtn:focus-visible{outline:2px solid var(--orange-ink);outline-offset:3px}
+.gmsg{font:600 16px/1.4 var(--font-display);margin:0;min-height:1.4em}
+@media (min-width:860px){.play .g{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--space-7);align-items:start}.gbox canvas{height:340px}}
+</style>
+<section class="sec play" id="break" aria-label="A quick game">
+  <div class="wrap g">
+    <div>
+      <p class="hi">Hi recruiters! I know you've probably been through a lot of portfolios lately and might be a little tired, so here's a quick game to give you a break.</p>
+      <p class="how"><b>Land the Cessna.</b> Hold the power button, the space bar, or press on the picture to add power. Let go to descend. Keep the four PAPI lights by the runway at two white and two red, then touch down as gently as you can near the aim point.</p>
+    </div>
+    <figure class="game">
+      <div class="gbox"><canvas id="gc" tabindex="0" aria-label="Landing game. Hold space or press to add power."></canvas></div>
+      <dl class="hud"><div><dt>Altitude</dt><dd id="hAlt">95 ft</dd></div><div><dt>Sink rate</dt><dd id="hVs">0 fpm</dd></div><div><dt>Best landing</dt><dd id="hBest">none yet</dd></div></dl>
+      <div class="gctl"><button type="button" class="gbtn" id="gStart">Start approach</button><button type="button" class="gbtn" id="gPow" aria-pressed="false">Hold for power</button><p class="gmsg" id="gMsg" aria-live="polite">Ready when you are.</p></div>
+    </figure>
+  </div>
+</section>
+
+<style>
+.about .g{display:grid;gap:var(--space-7)}
+.pt img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;cursor:zoom-in}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3);margin-top:var(--space-3)}
+.strip img{aspect-ratio:1;object-fit:cover;width:100%;cursor:zoom-in}
+.about .lead{font-size:clamp(19px,2vw,21px);line-height:1.5;margin-top:var(--space-5)}
+.facts{display:grid;gap:0 var(--space-6);margin:var(--space-6) 0 0;border-top:1.5px solid var(--ink)}
+.facts div{border-bottom:1px solid var(--rule);padding:12px 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px}
+.facts dt{font:600 14px/1.6 var(--font-display);color:var(--graphite)}
+.facts dd{margin:0}
+.about h3{font-size:24px;font-weight:700;margin:var(--space-7) 0 0}
+@media (min-width:760px){.about .g{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--space-7)}.pt{position:sticky;top:88px;align-self:start}.pt>img{aspect-ratio:4/5}}
+@media (min-width:1080px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="sec about alu" id="about">
+  <div class="wrap g">
+    <div class="pt">
+      <img src="img/about-flightline.jpg" alt="Jonathan standing in front of a military jet on an airshow flightline" data-zoom>
+      <div class="strip">
+        <img src="img/about-cockpit.jpg" alt="Instrument panel of a training aircraft in flight" data-zoom>
+        <img src="img/about-summit.jpg" alt="Sunrise view from a mountain summit" data-zoom>
+        <img src="img/about-scuba.jpg" alt="Jonathan scuba diving" data-zoom>
+      </div>
+    </div>
+    <div>
+      <h2>About me</h2>
+      <p class="lead">I grew up in Scarborough, Maine, and really got into airplanes after seeing the Blue Angels at the Brunswick airshow with my dad in 2015. Now I'm studying Mechanical Engineering at UIUC and working on my private pilot's license.</p>
+      <p>So far I've liked my work most when I got to design a part and then build and test it myself. Right now I'm looking for a Summer 2027 internship in mechanical design, manufacturing, or test.</p>
+      <dl class="facts">
+        <div><dt>School</dt><dd>UIUC, Grainger College of Engineering</dd></div>
+        <div><dt>Major</dt><dd>B.S. Mechanical Engineering</dd></div>
+        <div><dt>Flying</dt><dd>31 hours: Cessna 172S, Citabria, Beech Sundowner</dd></div>
+        <div><dt>Honors</dt><dd>Dean's List, Fall 2025</dd></div>
+      </dl>
+      <h3>Tools I use</h3>
+      <dl class="facts">
+        <div><dt>CAD</dt><dd>SolidWorks, Siemens NX, Fusion 360</dd></div>
+        <div><dt>Drawings</dt><dd>GD&amp;T, BOMs, I/O lists</dd></div>
+        <div><dt>Manufacturing</dt><dd>DFM/DFA, CAM and G-code, Moldflow, aPriori, 3D printing</dd></div>
+        <div><dt>Hardware</dt><dd>Assembly, sensor integration, wiring harnesses, shop-floor troubleshooting</dd></div>
+        <div><dt>Software</dt><dd>Python, HTML/CSS</dd></div>
+      </dl>
+      <h3>Outside of engineering</h3>
+      <p style="margin-top:12px">When I'm not doing engineering I'm usually hiking, rock climbing, scuba diving, lifting, playing tennis or on the flight sim. Favorite plane is the YF-23 (wasted potential, and I'm willing to debate it).</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.intern h2{margin-bottom:var(--space-6)}
+.job{display:grid;gap:var(--space-5);padding-block:var(--space-6);border-top:1.5px solid var(--ink)}
+.job h3{font-size:clamp(30px,3.6vw,40px);font-weight:800;line-height:1.02}
+.job .role{font:700 17px/1.3 var(--font-display);margin:8px 0 2px}
+.job .when{margin:0}
+.job .ph{margin:0 0 var(--space-5);overflow:hidden;background:var(--aluminum)}
+.job .ph img{width:100%;aspect-ratio:16/9;object-fit:cover;cursor:zoom-in;transition:transform var(--dur-base) var(--ease-out)}
+.job .ph:hover img{transform:scale(1.02)}
+.job ul{margin:0 0 var(--space-5);padding-left:1.1em}
+.job li{margin-bottom:6px;max-width:62ch}
+.job li::marker{color:var(--graphite)}
+.job .rel{font:600 15px/1.5 var(--font-display);color:var(--graphite);display:flex;gap:6px 20px;flex-wrap:wrap;align-items:baseline}
+.job .rel a{font-size:15px}
+@media (min-width:760px){.job{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--space-7);padding-block:var(--space-7)}.job .side{position:sticky;top:88px;align-self:start}}
+</style>
+<section class="sec intern" id="internships">
+  <div class="wrap">
+    <h2>Internships</h2>
+    <article class="job">
+      <div class="side"><h3>Lanco Integrated</h3><p class="role">Mechanical Design Engineering Intern</p><p class="when label">May to Aug 2026, Westbrook, Maine</p></div>
+      <div>
+        <figure class="ph"><img src="img/lanco-cell.jpg" alt="Lanco Integrated rotary assembly cell with robot arms, grippers and pneumatic valves around a dial table" data-zoom></figure>
+        <p>Lanco designs and builds automated assembly equipment. I designed station modules like pick and place mechanisms, vacuum grippers and manual loading stations, and took them from CAD through machining, assembly and testing. A lot of my time was spent going back and forth between CAD and the shop floor, working with machinists on tolerances, tool access and assembly.</p>
+        <ul>
+          <li>Made engineering drawings with GD&amp;T, BOMs and I/O lists</li>
+          <li>Integrated laser, through-beam and RFID sensors</li>
+          <li>Helped fix 15+ shop-floor issues like vibration, sensor faults and tooling rework</li>
+        </ul>
+        <p class="rel">Projects from this internship: <a class="tl" href="#gripper">Vacuum gripper</a><a class="tl" href="#bracket">Sensor bracket</a><a class="tl" href="#pnp">Pick-and-place station</a></p>
+      </div>
+    </article>
+    <article class="job">
+      <div class="side"><h3>Cosmic Robotics</h3><p class="role">Engineering Intern</p><p class="when label">Aug to Sep 2024, San Francisco</p></div>
+      <div>
+        <figure class="ph"><img src="img/cosmic-robot.jpg" alt="Cosmic Robotics' robot lifting a solar panel at a solar farm" data-zoom></figure>
+        <p>Cosmic is a small startup building a robot that installs solar panels. Since the team was so small, I got to jump between mechanical and electrical work on the robot itself.</p>
+        <ul>
+          <li>Designed and built camera mounts, side panels and bulkhead panels with CAD and rapid prototyping</li>
+          <li>Put together sensor wiring harnesses, electrical components, and the air and liquid cooling</li>
+          <li>Made a simple HTML/CSS page to show the robot's status</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.xp h2{margin-bottom:var(--space-6)}
+.xl{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.xl li{display:grid;gap:4px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.xl h3{font-size:22px;font-weight:700;line-height:1.2}
+.xl h3 span{display:block;font:600 15px/1.4 var(--font-display);color:var(--graphite);letter-spacing:0;margin-top:2px}
+.xl p{margin:0;font-size:16px}
+@media (min-width:760px){.xl li{grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);gap:var(--space-6);padding:22px 0}}
+</style>
+<section class="sec xp alu" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <ol class="xl">
+      <li><span class="label">2026 to present</span><h3>Technical Director<span>Phi Chi Theta</span></h3><p>I run technical workshops and events for our 150+ member chapter.</p></li>
+      <li><span class="label">May to Aug 2026, Westbrook, Maine</span><h3>Mechanical Design Engineering Intern<span>Lanco Integrated</span></h3><p>Designed station modules for automated assembly machines and took them from CAD through machining, assembly and testing. <a href="#internships">More about this internship</a></p></li>
+      <li><span class="label">Aug 2025 to Aug 2026</span><h3>Handle subgroup lead<span>NASA Micro-g NExT, Illinois Space Society</span></h3><p>Led the handle design for our lunar tool cart.</p></li>
+      <li><span class="label">Aug to Sep 2024, San Francisco</span><h3>Engineering Intern<span>Cosmic Robotics</span></h3><p>Built mounts, panels, harnesses and cooling for a solar panel install robot. <a href="#internships">More about this internship</a></p></li>
+      <li><span class="label">High school, Scarborough, Maine</span><h3>Team captain<span>VEX Robotics</span></h3><p>Captain for two seasons. Maine State Champions and Worlds qualifiers.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.ph2{display:grid;gap:var(--space-5);margin-bottom:var(--space-6)}
+.ph2 p{color:var(--graphite);margin:0}
+.filters{display:flex;gap:4px 22px;flex-wrap:wrap}
+.filters button{all:unset;cursor:pointer;padding:10px 0 6px;font:600 15px/1 var(--font-display);color:var(--graphite);border-bottom:2px solid transparent;transition:color var(--dur-fast),border-color var(--dur-fast)}
+.filters button:hover{color:var(--ink)}
+.filters button[aria-pressed=true]{color:var(--ink);border-color:var(--orange)}
+.filters button:focus-visible{outline:2px solid var(--orange-ink);outline-offset:3px}
+.ix{border-top:1.5px solid var(--ink);margin-bottom:var(--space-8)}
+.ix a{display:grid;gap:2px 24px;padding:12px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.ix b{font:700 19px/1.25 var(--font-display);transition:color var(--dur-fast)}
+.ix span{font:600 14px/1.35 var(--font-display);color:var(--graphite)}
+.ix a:hover b{color:var(--orange-ink)}
+.ix a[hidden],.proj[hidden],.grp[hidden]{display:none}
+@media (min-width:760px){.ix a{grid-template-columns:minmax(0,1fr) auto;align-items:baseline}}
+@media (min-width:1080px){.ph2{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:var(--space-7)}.filters{flex-wrap:nowrap;justify-content:flex-end}.filters button{white-space:nowrap}}
+/* project head + figure + text, shared */
+.phd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px}
+.phd h3{font-size:clamp(28px,3.4vw,38px);font-weight:700;line-height:1.05}
+.phd h4{font-size:24px;font-weight:700;line-height:1.15}
+.phd .meta{font:600 14px/1.35 var(--font-display);color:var(--graphite);margin:0}
+.proj>.dim{margin:14px 0 var(--space-5)}
+.fig{margin:0}
+.main{background:var(--g2,var(--aluminum));overflow:hidden}
+.main img{width:100%;aspect-ratio:4/3;object-fit:contain;cursor:zoom-in;transition:transform var(--dur-base) var(--ease-out),opacity var(--dur-base)}
+.main:hover img{transform:scale(1.02)}
+.fig figcaption{font:600 14px/1.35 var(--font-display);color:var(--graphite);margin-top:var(--space-3)}
+.thumbs{display:flex;gap:var(--space-3);margin-top:var(--space-3);flex-wrap:wrap}
+.th{all:unset;cursor:pointer;width:64px;height:48px;background:var(--aluminum);outline:1px solid var(--rule);outline-offset:-1px}
+.th img{width:100%;height:100%;object-fit:cover;opacity:.75;transition:opacity var(--dur-fast)}
+.th:hover img,.th[aria-pressed=true] img{opacity:1}
+.th[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-2px}
+.th:focus-visible{outline:2px solid var(--orange-ink)}
+.txt p b{font-weight:700}
+.specs{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5em,1fr));gap:0 20px;margin:var(--space-5) 0 0;border-top:1px solid var(--rule)}
+.specs div{padding-top:12px}
+.specs dt{font:700 24px/1.15 var(--font-display);white-space:nowrap}
+.specs dd{margin:2px 0 0;font:600 14px/1.35 var(--font-display);color:var(--graphite)}
+/* featured spreads */
+.spread{border-top:1.5px solid var(--ink);padding-top:var(--space-5);margin-bottom:var(--space-8);scroll-margin-top:72px}
+.sg{display:grid;gap:var(--space-5)}
+@media (min-width:860px){.sg{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-7);align-items:start}.flip .sg{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.flip .fig{order:2}}
+/* coursework + outside: two columns, smaller */
+.grp{margin-top:var(--space-8)}
+.grp>h3{font-size:clamp(26px,3vw,32px);font-weight:800;line-height:1.05;padding-bottom:12px;border-bottom:1.5px solid var(--ink)}
+.grp>p{color:var(--graphite);margin:12px 0 var(--space-6)}
+.cg{display:grid;gap:var(--space-8) var(--space-7)}
+.cmp{scroll-margin-top:72px}
+.cmp .fig{margin-bottom:var(--space-5)}
+.cmp .phd{display:block}
+.cmp .phd .meta{margin-top:4px}
+.cmp .txt p{font-size:16px}
+@media (min-width:860px){.cg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="sec projects" id="projects">
+  <div class="wrap">
+    <div class="ph2">
+      <div><h2>Projects</h2><p style="margin-top:14px">Some of the projects I've worked on at my internships, in class, and on teams.</p></div>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="design" aria-pressed="false">Design</button>
+        <button type="button" data-f="mfg" aria-pressed="false">Manufacturing</button>
+        <button type="button" data-f="test" aria-pressed="false">Integration and test</button>
+        <button type="button" data-f="aero" aria-pressed="false">Aerospace</button>
+      </div>
+    </div>
+    <nav class="ix" aria-label="Project index">
+        <a href="#gripper" class="proj-ix" data-tags="design mfg test"><b>Custom vacuum gripper</b><span>Lanco Integrated, 2026</span></a>
+        <a href="#bracket" class="proj-ix" data-tags="design mfg test"><b>Sheet-metal sensor bracket</b><span>Lanco Integrated, 2026</span></a>
+        <a href="#pnp" class="proj-ix" data-tags="design test"><b>Automated pick-and-place station</b><span>Lanco Integrated, 2026</span></a>
+        <a href="#handle" class="proj-ix" data-tags="design aero test"><b>Lunar tool-cart handle</b><span>NASA Micro-g NExT, 2025–26</span></a>
+        <a href="#mold" class="proj-ix" data-tags="design mfg"><b>Aluminum injection mold</b><span>ME 270, 2026</span></a>
+        <a href="#valve" class="proj-ix" data-tags="mfg"><b>Bronze valve casting plan</b><span>ME 270, 2026</span></a>
+        <a href="#enclosure" class="proj-ix" data-tags="design mfg"><b>3D-printed snap-fit enclosure</b><span>ME 270, 2026</span></a>
+        <a href="#stand" class="proj-ix" data-tags="design mfg"><b>Flat-pack acrylic display stand</b><span>ME 270, 2026</span></a>
+        <a href="#vex" class="proj-ix" data-tags="design test"><b>VEX Robotics team captain</b><span>High school</span></a>
+        <a href="#dcs" class="proj-ix" data-tags="aero"><b>Virtual Blue Angels demo team</b><span>Flight sim, since 2020</span></a>
+    </nav>
+
+    <article class="spread proj" id="gripper" data-tags="design mfg test">
+      <div class="phd"><h3>Custom vacuum gripper</h3><p class="meta">Lanco Integrated, 2026. Design intern</p></div>
+      <div class="dim"><span>F = ΔP × A</span></div>
+      <div class="sg">
+        <figure class="fig"><div class="main"><img src="img/gripper-fixture.jpg" alt="Aluminum-extrusion vacuum gripper with four suction cups above a sealed medical package" loading="lazy" data-zoom></div>
+        <figcaption>Gripper frame and suction cups. Customer packaging blurred.</figcaption>
+        <div class="thumbs" role="group" aria-label="More images"><button type="button" class="th" aria-pressed="true" data-src="img/gripper-fixture.jpg" data-alt="Aluminum-extrusion vacuum gripper with four suction cups above a sealed medical package" data-cap="Gripper frame and suction cups. Customer packaging blurred." aria-label="Show image 1 of 2"><img src="img/gripper-fixture.jpg" alt="" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-src="img/gripper-test.jpg" data-alt="Holding the gripper over the package during a lift test" data-cap="Lift testing on the real package." aria-label="Show image 2 of 2"><img src="img/gripper-test.jpg" alt="" loading="lazy"></button></div>
+        </figure>
+        <div class="txt">
+        <p><b>Problem.</b> The goal was a proof of concept vacuum gripper for a medical device package. The lid is a semi-permeable sterile paper, so air leaks right through it and getting enough suction is tricky.</p>
+        <p><b>What I did.</b> I calculated the gripping force I needed with F = ΔP × A and designed the gripper in CAD. The first prototype didn't hold the part well enough, so I went back and looked at the pressure differential, suction area, leakage and machining tolerances. After working through it with the machinists, I machined, manufactured and assembled the final design.</p>
+        <p><b>Testing.</b> I tested it over and over, including edge cases where one suction cup fails, to make sure the rest of the cups could still securely hold the part.</p>
+        <p><b>Why I wanted to work on it.</b> It let me take a design through the whole process, from CAD and prototyping to manufacturing and testing.</p>
+        <dl class="specs"><div><dt>Iterated</dt><dd>revised after the first prototype</dd></div><div><dt>1-cup-out</dt><dd>failure case tested</dd></div></dl>
+        </div>
+      </div>
+    </article>
+    <article class="spread flip proj" id="bracket" data-tags="design mfg test">
+      <div class="phd"><h3>Sheet-metal sensor bracket</h3><p class="meta">Lanco Integrated, 2026. Design intern</p></div>
+      <div class="dim"><span>680 mm detection span</span></div>
+      <div class="sg">
+        <figure class="fig"><div class="main"><img src="img/bracket-installed.jpg" alt="Laser sensor on a formed aluminum bracket mounted at the end of a conveyor" loading="lazy" data-zoom></div>
+        <figcaption>Installed laser sensor and bracket.</figcaption>
+        <div class="thumbs" role="group" aria-label="More images"><button type="button" class="th" aria-pressed="true" data-src="img/bracket-installed.jpg" data-alt="Laser sensor on a formed aluminum bracket mounted at the end of a conveyor" data-cap="Installed laser sensor and bracket." aria-label="Show image 1 of 2"><img src="img/bracket-installed.jpg" alt="" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-src="img/bracket-cad.jpg" data-alt="CAD assembly of the conveyor with the bracket location highlighted" data-cap="CAD integration and clearance check." aria-label="Show image 2 of 2"><img src="img/bracket-cad.jpg" alt="" loading="lazy"></button></div>
+        </figure>
+        <div class="txt">
+        <p><b>Problem.</b> The existing fiber-optic sensors couldn't detect across the full 680 mm conveyor, and whatever replaced them had to fit in about 100 mm of clearance.</p>
+        <p><b>What I did.</b> I compared a few sensor options and picked a laser sensor. Then I designed a formed 11-gauge aluminum bracket with a stiffening flange to keep it rigid, and slotted holes so it'd be easy to line up during install.</p>
+        <p><b>Testing.</b> I checked that it picked up parts at the operating distance, tuned the threshold, and watched the alignment through machine cycles. In the end we cut the system from three sensors to two.</p>
+        <p><b>Why I wanted to work on it.</b> It went beyond CAD. I had to research sensors, design around the machine's constraints, and then actually test it on the line to make sure it worked.</p>
+        <dl class="specs"><div><dt>3 → 2</dt><dd>sensors in the system</dd></div><div><dt>~100 mm</dt><dd>mounting clearance</dd></div><div><dt>11 ga Al</dt><dd>formed bracket</dd></div></dl>
+        </div>
+      </div>
+    </article>
+    <article class="spread proj" id="pnp" data-tags="design test">
+      <div class="phd"><h3>Automated pick-and-place station</h3><p class="meta">Lanco Integrated, 2026. Design intern</p></div>
+      <div class="dim"><span>~5.3 s per part (estimate)</span></div>
+      <div class="sg">
+        <figure class="fig"><div class="main"><img src="img/pnp-cad.jpg" alt="CAD of the escapement and internal-diameter gripper over a pallet" loading="lazy" data-zoom></div>
+        <figcaption>Escapement and gripper mechanism.</figcaption>
+        <div class="thumbs" role="group" aria-label="More images"><button type="button" class="th" aria-pressed="true" data-src="img/pnp-cad.jpg" data-alt="CAD of the escapement and internal-diameter gripper over a pallet" data-cap="Escapement and gripper mechanism." aria-label="Show image 1 of 2"><img src="img/pnp-cad.jpg" alt="" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-src="img/pnp-cycle-time.jpg" data-alt="Cycle time estimate spreadsheet with a stepped timing chart" data-cap="Cycle-time estimate sheet." aria-label="Show image 2 of 2"><img src="img/pnp-cycle-time.jpg" alt="" loading="lazy"></button></div>
+        </figure>
+        <div class="txt">
+        <p><b>Problem.</b> Build an automated station that moves a customer's part from a bowl feeder onto pallets on the assembly line.</p>
+        <p><b>What I did.</b> I designed a multi-axis, solenoid-controlled pick and place module with an internal diameter gripper. It grabs the part from the bowl feeder escapement and sets it on the pallet.</p>
+        <p><b>Sensors.</b> A laser sensor checks that the part was placed, RFID tells us which pallet it is, and through-beam sensors catch when a pallet has cycled.</p>
+        <p><b>Why I wanted to work on it.</b> The automation side is what got me interested, plus trying to hit a really fast cycle time of about 5 seconds per part.</p>
+        <dl class="specs"><div><dt>3 sensor types</dt><dd>laser, RFID, through-beam</dd></div></dl>
+        </div>
+      </div>
+    </article>
+    <article class="spread flip proj" id="handle" data-tags="design aero test">
+      <div class="phd"><h3>Lunar tool-cart handle</h3><p class="meta">NASA Micro-g NExT, Illinois Space Society, 2025–26. Handle subgroup lead</p></div>
+      <div class="dim"><span>2 grip geometries kept</span></div>
+      <div class="sg">
+        <figure class="fig"><div class="main"><img src="img/handle-prototype.jpg" alt="Printed handle mounted on the cart prototype, gripped by hand" loading="lazy" data-zoom></div>
+        <figcaption>Handle prototype on the cart.</figcaption>
+        <div class="thumbs" role="group" aria-label="More images"><button type="button" class="th" aria-pressed="true" data-src="img/handle-prototype.jpg" data-alt="Printed handle mounted on the cart prototype, gripped by hand" data-cap="Handle prototype on the cart." aria-label="Show image 1 of 5"><img src="img/handle-prototype.jpg" alt="" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-src="img/handle-cad-1.jpg" data-alt="CAD model of a rounded-rectangular grip" data-cap="Rounded-rectangular grip concept in Siemens NX." aria-label="Show image 2 of 5"><img src="img/handle-cad-1.jpg" alt="" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-src="img/handle-cad-2.jpg" data-alt="CAD model of a circular grip" data-cap="Circular grip concept." aria-label="Show image 3 of 5"><img src="img/handle-cad-2.jpg" alt="" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-src="img/handle-print-red.jpg" data-alt="Red 3D-printed grip prototype" data-cap="3D-printed grip prototype." aria-label="Show image 4 of 5"><img src="img/handle-print-red.jpg" alt="" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-src="img/handle-print-blue.jpg" data-alt="Blue 3D-printed grip prototype" data-cap="A second printed geometry." aria-label="Show image 5 of 5"><img src="img/handle-print-blue.jpg" alt="" loading="lazy"></button></div>
+        </figure>
+        <div class="txt">
+        <p><b>Problem.</b> Design a handle for a lunar tool cart that an astronaut can use with EVA gloves on, which means thinking about hand clearance, pressure points and how they'd be standing.</p>
+        <p><b>What I did.</b> I led the handle subgroup and modeled the grips in Siemens NX. Half the team wanted a circular grip and half wanted a rounded rectangle, so we used ergonomic research and a decision matrix to figure it out.</p>
+        <p><b>Testing.</b> We made clay mockups and 3D printed grips, and did weighted trials to see how each one felt. From that we increased the corner radii, refined the contours, and ended up keeping both shapes on a pivoting handle. I presented our work at the Preliminary and Final Design Reviews, and our team's cart was tested at NASA's Neutral Buoyancy Laboratory.</p>
+        <p><b>Why I wanted to work on it.</b> I wanted a challenge that didn't have clear design specs, where research and a lot of prototyping got us to the final design.</p>
+        <dl class="specs"><div><dt>PDR + FDR</dt><dd>design reviews presented</dd></div><div><dt>NBL</dt><dd>team cart tested at NASA</dd></div></dl>
+        </div>
+      </div>
+    </article>
+
+    <div class="grp">
+      <h3>ME 270: Design for Manufacturability</h3>
+      <p>Coursework at UIUC. The factory projects were done in a team of four; I've noted my part on each.</p>
+      <div class="cg">
+      <article class="cmp proj" id="mold" data-tags="design mfg">
+        <div class="phd"><h4>Aluminum injection mold</h4><p class="meta">ME 270, UIUC. Designer</p></div>
+      <div class="dim"><span>24:32 est. machining time</span></div>
+        <figure class="fig"><div class="main"><img src="img/mold-machined.jpg" alt="CNC-machined aluminum injection mold half with an oval cavity" loading="lazy" data-zoom></div>
+        <figcaption>Machined aluminum mold from the ME 270 injection molding lab.</figcaption>
+        </figure>
+        <div class="txt">
+        <p><b>Problem.</b> For ME 270, I designed an aluminum injection mold for an oval part with a raised button in the middle, and got it ready to run on a Haas CNC mill.</p>
+        <p><b>What I did.</b> I modeled it in Fusion 360, set up the CAM toolpaths (roughing, re-roughing, contour and horizontal), and generated the G-code.</p>
+        <p><b>Making it manufacturable.</b> I had to think about tool access, fillet radii and depth of cut so it could actually be machined. I also used Moldflow to look at how the part would fill, the pressure, and where the gate should go.</p>
+        <dl class="specs"><div><dt>4</dt><dd>toolpath strategies</dd></div></dl>
+        </div>
+      </article>
+      <article class="cmp proj" id="valve" data-tags="mfg">
+        <div class="phd"><h4>Bronze valve casting plan</h4><p class="meta">ME 270 Factory Project 1, 2026. Cost and scheduling</p></div>
+      <div class="dim"><span>$247 vs $754 per valve</span></div>
+        <figure class="fig"><div class="main"><img src="img/valve-render.jpg" alt="Render of the bronze valve body" loading="lazy" data-zoom></div>
+        <figcaption>The valve body (C90300 bronze).</figcaption>
+        <div class="thumbs" role="group" aria-label="More images"><button type="button" class="th" aria-pressed="true" data-src="img/valve-render.jpg" data-alt="Render of the bronze valve body" data-cap="The valve body (C90300 bronze)." aria-label="Show image 1 of 2"><img src="img/valve-render.jpg" alt="" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-src="img/valve-mold-section.jpg" data-alt="Section view of the sand mold showing the sprue, runner and cavity" data-cap="Section through our sand mold." aria-label="Show image 2 of 2"><img src="img/valve-mold-section.jpg" alt="" loading="lazy"></button></div>
+        </figure>
+        <div class="txt">
+        <p><b>Problem.</b> Our team had to plan how to manufacture 400 bronze valves for a customer, picking between sand casting and die casting and figuring out the cost and schedule for the whole order.</p>
+        <p><b>What I did.</b> I did the cost analysis and production schedule. I broke down the variable and fixed costs for both processes, and planned the lead time including casting, outsourced machining and inspection. The team also bumped up the fillets on the flanges so the part would release from the mold easier.</p>
+        <p><b>Result.</b> Sand casting came out to about $247 per valve compared to about $754 for die casting, so we went with sand casting. We planned for 422 castings to end up with 400 good parts after rejects.</p>
+        <dl class="specs"><div><dt>422</dt><dd>castings for 400 good parts</dd></div></dl>
+        </div>
+      </article>
+      <article class="cmp proj" id="enclosure" data-tags="design mfg">
+        <div class="phd"><h4>3D-printed snap-fit enclosure</h4><p class="meta">ME 270 Factory Project 2, 2026. Cost, CAD drawings</p></div>
+      <div class="dim"><span>0.75% snap-fit design strain</span></div>
+        <figure class="fig"><div class="main"><img src="img/enclosure-print.jpg" alt="Printed prototype of the rounded enclosure with its lid open" loading="lazy" data-zoom></div>
+        <figcaption>Printed prototype.</figcaption>
+        <div class="thumbs" role="group" aria-label="More images"><button type="button" class="th" aria-pressed="true" data-src="img/enclosure-print.jpg" data-alt="Printed prototype of the rounded enclosure with its lid open" data-cap="Printed prototype." aria-label="Show image 1 of 3"><img src="img/enclosure-print.jpg" alt="" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-src="img/enclosure-cutaway.jpg" data-alt="Cutaway CAD view of the enclosure showing snap fits and supports" data-cap="Cutaway showing the snap fits and the supports that hold the ring case." aria-label="Show image 2 of 3"><img src="img/enclosure-cutaway.jpg" alt="" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-src="img/enclosure-section.jpg" data-alt="Section view of the enclosure profile" data-cap="Section view of the pill-shaped profile." aria-label="Show image 3 of 3"><img src="img/enclosure-section.jpg" alt="" loading="lazy"></button></div>
+        </figure>
+        <div class="txt">
+        <p><b>Problem.</b> Design a 3D-printed ABS enclosure that holds a ring case with at least 0.125 in of clearance on every side, closes with a hidden snap fit, and fits inside 3.5 × 2.875 × 1.625 in.</p>
+        <p><b>What I did.</b> Our team went from 20 sketches to 10 detailed ones to 5 CAD models, then picked the final design with Pugh matrices. I worked on the cost analysis and the CAD drawings. We used a cantilever snap fit sized for 0.75% strain (half of ABS's limit) and put it at the base of the case, since test prints showed it deflected too much near the top.</p>
+        <p><b>Changes from testing.</b> The first version let the ring case slide around and needed supports to print. We extended the inner walls and added a chamfered bump so it holds the case in place and prints without supports. For finishing, an acetone bath came out about 76% cheaper than sanding for a 500-part order.</p>
+        <dl class="specs"><div><dt>20 → 1</dt><dd>sketches to final design</dd></div><div><dt>76%</dt><dd>cheaper finishing with acetone</dd></div></dl>
+        </div>
+      </article>
+      <article class="cmp proj" id="stand" data-tags="design mfg">
+        <div class="phd"><h4>Flat-pack acrylic display stand</h4><p class="meta">ME 270 Factory Project 3, 2026. CAD drawings</p></div>
+      <div class="dim"><span>$6.08 per stand</span></div>
+        <figure class="fig"><div class="main"><img src="img/stand-render.jpg" alt="Render of a clear acrylic stand with a round top and two crossed legs" loading="lazy" data-zoom></div>
+        <figcaption>Final design: three laser-cut acrylic parts.</figcaption>
+        <div class="thumbs" role="group" aria-label="More images"><button type="button" class="th" aria-pressed="true" data-src="img/stand-render.jpg" data-alt="Render of a clear acrylic stand with a round top and two crossed legs" data-cap="Final design: three laser-cut acrylic parts." aria-label="Show image 1 of 4"><img src="img/stand-render.jpg" alt="" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-src="img/stand-prototype.jpg" data-alt="Cardboard prototype of the stand holding a metal block" data-cap="Cardboard prototype under load." aria-label="Show image 2 of 4"><img src="img/stand-prototype.jpg" alt="" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-src="img/stand-nesting.jpg" data-alt="Laser-cut layout with four stands nested on one sheet" data-cap="Four stands nested on one 12 × 24 in sheet." aria-label="Show image 3 of 4"><img src="img/stand-nesting.jpg" alt="" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-src="img/stand-kerf.jpg" data-alt="Measuring a laser-cut test piece with calipers" data-cap="Measuring a test cut to find the kerf." aria-label="Show image 4 of 4"><img src="img/stand-kerf.jpg" alt="" loading="lazy"></button></div>
+        </figure>
+        <div class="txt">
+        <p><b>Problem.</b> Design a display stand made only of laser-cut acrylic that fits in a 6 × 6 in footprint, holds 500 g at least 4.5 in off the table, assembles by hand with no tools, and could scale to 50,000 units.</p>
+        <p><b>What I did.</b> I made the CAD drawings with GD&amp;T for our final design, which is just two crossed legs and a round top held together by slots. We tested a cardboard prototype first. Since another team would be building it from our drawings, everything had to be clear on paper.</p>
+        <p><b>Making it manufacturable.</b> We measured the kerf with a test cut and adjusted every tab and slot so they'd fit snug, and made the slots slightly deeper so the top sits flush. The leg cutouts match the top's curve, so four stands nest on one sheet. That got us to about $6 per stand.</p>
+        <dl class="specs"><div><dt>3 parts</dt><dd>no tools to assemble</dd></div><div><dt>4</dt><dd>stands per sheet</dd></div></dl>
+        </div>
+      </article>
+      </div>
+    </div>
+
+    <div class="grp">
+      <h3>Outside of class</h3>
+      <p>Robotics in high school, and the flight sim team that started during COVID.</p>
+      <div class="cg">
+      <article class="cmp proj" id="vex" data-tags="design test">
+        <div class="phd"><h4>VEX Robotics team captain</h4><p class="meta">High school, 2 seasons. Captain</p></div>
+      <div class="dim"><span>Maine State Champions</span></div>
+        <figure class="fig"><div class="main"><img src="img/vex-robots.jpg" alt="Two VEX competition robots lined up with four VEX award trophies on a gym floor" loading="lazy" data-zoom></div>
+        <figcaption>Robots and awards from the 2024–25 season.</figcaption>
+        </figure>
+        <div class="txt">
+        <p><b>What we did.</b> I was captain for two years. We won the Maine State Championship, got two Excellence Awards, and qualified for Worlds in Dallas.</p>
+        <p><b>Giving back.</b> Later I came back to referee and keep score at events.</p>
+        <dl class="specs"><div><dt>2</dt><dd>Excellence Awards</dd></div><div><dt>Worlds</dt><dd>qualified, Dallas</dd></div></dl>
+        </div>
+      </article>
+      <article class="cmp proj" id="dcs" data-tags="aero">
+        <div class="phd"><h4>Virtual Blue Angels demo team</h4><p class="meta">Flight simulation, since 2020. Founder</p></div>
+      <div class="dim"><span>2,000+ members</span></div>
+        <figure class="fig"><div class="main"><img src="img/dcs-formation.jpg" alt="Four blue and gold F/A-18 Super Hornets flying in tight diamond formation in DCS World" loading="lazy" data-zoom></div>
+        <figcaption>Diamond formation in DCS World.</figcaption>
+        </figure>
+        <div class="txt">
+        <p><b>How it started.</b> I first saw the Blue Angels in 2015 and never really got over it. During COVID I learned formation flying in DCS World and started a virtual demo team.</p>
+        <p><b>What it is.</b> We try to copy the Blue Angels' flying and radio calls as realistically as we can. The community has grown to over 2,000 members.</p>
+        <p><b>Watch.</b> <a href="https://www.youtube.com/@DCSBlueAngels">youtube.com/@DCSBlueAngels</a></p>
+        </div>
+      </article>
+      </div>
+    </div>
+    <p id="empty" class="label" hidden>No projects in this filter.</p>
+  </div>
+</section>
+
+<style>
+.contact{border-top:1.5px solid var(--ink);padding-bottom:var(--space-8)}
+.contact .g{display:grid;gap:var(--space-6)}
+.contact p{font-size:clamp(18px,1.8vw,20px);line-height:1.5}
+.mail{display:inline-block;font:800 clamp(22px,2.8vw,36px)/1.1 var(--font-display);letter-spacing:-.02em;color:var(--ink);text-decoration:none;overflow-wrap:normal;background:linear-gradient(var(--orange),var(--orange)) 0 100%/0 3px no-repeat;padding-bottom:6px;transition:background-size var(--dur-base) var(--ease-out)}
+.mail:hover{background-size:100% 3px}
+.cl{display:flex;gap:16px 28px;flex-wrap:wrap;align-items:center;margin-top:var(--space-5)}
+.cp{all:unset;cursor:pointer;font:600 15px/1 var(--font-display);color:var(--graphite);padding:10px 12px;border:1px solid var(--rule);border-radius:var(--radius-1)}
+.cp:hover{color:var(--ink);border-color:var(--ink)}
+.cp:focus-visible{outline:2px solid var(--orange-ink);outline-offset:2px}
+footer{border-top:1px solid var(--rule)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:20px}
+footer a{color:var(--graphite)}
+@media (min-width:760px){.contact .g{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end;gap:var(--space-7)}.mail{white-space:nowrap}}
+</style>
+<section class="sec contact" id="contact">
+  <div class="wrap g">
+    <div><h2>Contact</h2><p style="margin-top:16px">I'm looking for Summer 2027 internships. Email or LinkedIn is the best way to reach me, and I'm always happy to chat.</p></div>
+    <div>
+      <a class="mail" href="mailto:jonathanhao100@gmail.com">jonathanhao100@<wbr>gmail.com</a>
+      <div class="cl"><button type="button" class="cp" id="copy">Copy email</button><a class="tl" href="https://www.linkedin.com/in/jonathanhao100">linkedin.com/in/jonathanhao100</a></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap label"><span>© 2026 Jonathan Hao</span><a href="#top">Back to top</a></div></footer>
+
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,11,12,.92);display:none;place-items:center;padding:16px}
+.lb.on{display:grid}
+.lb img{max-height:88vh;max-width:min(1400px,100%);object-fit:contain;background:var(--paper)}
+.lb button{all:unset;position:absolute;top:12px;right:12px;width:44px;height:44px;display:grid;place-items:center;color:#fff;font:600 22px/1 var(--font-display);cursor:pointer;border:1px solid #555}
+.lb button:focus-visible{outline:2px solid var(--orange)}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><button type="button" id="lbx" aria-label="Close">×</button><img id="lbi" alt=""></div>
+
+<script>
+{
+  // Filters: hide index rows, projects and empty groups
+  const btns = [...document.querySelectorAll('.filters button')];
+  const items = [...document.querySelectorAll('.proj, .proj-ix')];
+  const grps = [...document.querySelectorAll('.grp')];
+  const empty = document.getElementById('empty');
+  const setF = f => {
+    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+    items.forEach(el => { el.hidden = !(f === 'all' || el.dataset.tags.split(' ').includes(f)); });
+    grps.forEach(g => { g.hidden = !g.querySelector('.proj:not([hidden])'); });
+    empty.hidden = !!document.querySelector('.proj:not([hidden])');
+  };
+  btns.forEach(b => b.addEventListener('click', () => setF(b.dataset.f)));
+
+  // Thumbnails swap the main image and caption
+  document.querySelectorAll('.fig').forEach(fig => {
+    const main = fig.querySelector('.main img'), cap = fig.querySelector('figcaption');
+    fig.querySelectorAll('.th').forEach(t => t.addEventListener('click', () => {
+      main.src = t.dataset.src; main.alt = t.dataset.alt; cap.textContent = t.dataset.cap;
+      fig.querySelectorAll('.th').forEach(x => x.setAttribute('aria-pressed', String(x === t)));
+    }));
+  });
+
+  // Lightbox: image only
+  const lb = document.getElementById('lb'), lbi = document.getElementById('lbi'), lbx = document.getElementById('lbx');
+  const close = () => lb.classList.remove('on');
+  document.querySelectorAll('[data-zoom]').forEach(im => im.addEventListener('click', () => {
+    lbi.src = im.src; lbi.alt = im.alt; lb.classList.add('on'); lbx.focus();
+  }));
+  lbx.addEventListener('click', close);
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+  // Copy email
+  const cp = document.getElementById('copy');
+  cp.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('jonathanhao100@gmail.com'); cp.textContent = 'Copied'; }
+    catch (err) { cp.textContent = 'Select the address to copy'; }
+    setTimeout(() => { cp.textContent = 'Copy email'; }, 2200);
+  });
+
+  // Dimension lines draw in when they scroll into view
+  const dims = document.querySelectorAll('.dim');
+  if ('IntersectionObserver' in window) {
+    const dimObserver = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); dimObserver.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -10% 0px' });
+    dims.forEach(d => dimObserver.observe(d));
+  } else dims.forEach(d => d.classList.add('in'));
+}
+{
+  // Landing game. World units are feet; the vertical scale is exaggerated so the approach is readable.
+  const cv = document.getElementById('gc'), cx = cv.getContext('2d');
+  const hAlt = document.getElementById('hAlt'), hVs = document.getElementById('hVs'), hBest = document.getElementById('hBest');
+  const msg = document.getElementById('gMsg'), bStart = document.getElementById('gStart'), bPow = document.getElementById('gPow');
+  const SPEED = 160, X0 = 0, ALT0 = 95, THR = 1500, AIM = 1800, END = 2700, XMAX = 2900, YMAX = 130;
+  const C = {sky:'#ffffff', ground:'#eef0f2', grass:'#c9ced3', ink:'#111315', gra:'#4b5258', org:'#ff4f00', oink:'#b83800', red:'#d42a1c'};
+  let st = null, power = false, last = 0, raf = 0, best = null;
+  try { const b = localStorage.getItem('jh-best-fpm'); if (b) best = Number(b); } catch (e) {}
+  const showBest = () => { hBest.textContent = best == null ? 'none yet' : best + ' fpm'; };
+  showBest();
+
+  const size = () => {
+    const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+    cx.setTransform(d, 0, 0, d, 0, 0); draw();
+  };
+  const W = () => cv.getBoundingClientRect().width, H = () => cv.getBoundingClientRect().height;
+  const gy = () => H() - 56;                               // ground line in px
+  const sx = x => 20 + (x / XMAX) * (W() - 40);
+  const sy = a => gy() - (a / YMAX) * (gy() - 24);
+
+  const reset = () => { st = {x: X0, alt: ALT0, vy: -6, done: false, res: null}; };
+  reset();
+
+  const papi = () => {
+    const ang = Math.atan2(st.alt, Math.max(1, AIM - st.x)) * 180 / Math.PI;
+    return [3.5, 3.17, 2.83, 2.5].map(t => ang > t);    // true = white
+  };
+
+  function draw() {
+    const w = W(), h = H(), g = gy();
+    cx.clearRect(0, 0, w, h);
+    cx.fillStyle = C.sky; cx.fillRect(0, 0, w, g);
+    cx.fillStyle = C.ground; cx.fillRect(0, g, w, h - g);
+    cx.fillStyle = C.grass; cx.fillRect(0, g, w, 2);
+    // runway
+    const r0 = sx(THR), r1 = sx(END);
+    cx.fillStyle = C.ink; cx.fillRect(r0, g, r1 - r0, 8);
+    cx.fillStyle = '#ffffff';
+    for (let x = THR + 40; x < END - 60; x += 140) cx.fillRect(sx(x), g + 3, Math.max(4, sx(x + 60) - sx(x)), 2);
+    cx.fillStyle = C.org; cx.fillRect(sx(AIM) - 3, g - 1, 6, 10);  // aim point mark
+    // glide path guide
+    cx.strokeStyle = C.grass; cx.setLineDash([4, 6]); cx.beginPath(); cx.moveTo(sx(AIM), sy(0));
+    cx.lineTo(sx(0), sy(AIM * Math.tan(3 * Math.PI / 180))); cx.stroke(); cx.setLineDash([]);
+    // PAPI lights
+    const L = papi(); const px = sx(AIM) - 64;
+    L.forEach((white, i) => { cx.beginPath(); cx.arc(px + i * 12, g - 9, 4.5, 0, 7); cx.fillStyle = white ? '#ffffff' : C.red; cx.fill(); cx.strokeStyle = C.ink; cx.lineWidth = 1; cx.stroke(); });
+    cx.fillStyle = C.gra; cx.font = '600 12px Archivo, Arial, sans-serif'; cx.fillText('PAPI', px - 2, g - 20);
+    cx.fillText('Runway 27', r0, g + 26);
+    // plane: high-wing single, side view
+    const x = sx(st.x), y = sy(Math.max(0, st.alt)) - 7;
+    const pitch = st.done ? 0 : Math.max(-0.18, Math.min(0.22, st.vy / 40));
+    cx.save(); cx.translate(x, y); cx.rotate(-pitch);
+    cx.fillStyle = C.ink;
+    cx.beginPath(); cx.moveTo(22, -1); cx.quadraticCurveTo(24, 4, 18, 5); cx.lineTo(-18, 3); cx.lineTo(-24, -1); cx.lineTo(-20, -2); cx.lineTo(14, -5); cx.closePath(); cx.fill(); // fuselage
+    cx.fillRect(-4, -8, 20, 2.5);                                     // wing
+    cx.beginPath(); cx.moveTo(-17, -2); cx.lineTo(-23, -12); cx.lineTo(-19, -12); cx.lineTo(-12, -2); cx.fill(); // tail
+    cx.fillRect(3, 5, 1.5, 5); cx.fillRect(-9, 4, 1.5, 6);           // gear
+    cx.fillStyle = power && !st.done ? C.org : C.gra; cx.fillRect(23, -4, 2, 8); // prop
+    cx.restore();
+    // touchdown dimension line
+    if (st.res && st.res.td != null) {
+      const a = sx(AIM), b = sx(st.res.td), yl = g + 40;
+      cx.strokeStyle = C.org; cx.fillStyle = C.org; cx.lineWidth = 1.5;
+      cx.beginPath(); cx.moveTo(a, yl); cx.lineTo(b, yl); cx.moveTo(a, yl - 6); cx.lineTo(a, yl + 6); cx.moveTo(b, yl - 6); cx.lineTo(b, yl + 6); cx.stroke();
+      const d = Math.round(st.res.td - AIM), lab = (d >= 0 ? '+' : '') + d + ' ft from aim point';
+      cx.font = '500 12px "JetBrains Mono", monospace'; const tw = cx.measureText(lab).width;
+      const lx = Math.min(w - tw - 8, Math.max(8, (a + b) / 2 - tw / 2));
+      cx.fillStyle = C.ground; cx.fillRect(lx - 4, yl - 8, tw + 8, 16); cx.fillStyle = C.oink; cx.fillText(lab, lx, yl + 4);
+    }
+  }
+
+  const finish = (text, fpm) => {
+    st.done = true; cancelAnimationFrame(raf); raf = 0; bStart.textContent = 'Try again'; msg.textContent = text;
+    if (fpm != null && (best == null || fpm < best)) { best = fpm; try { localStorage.setItem('jh-best-fpm', String(fpm)); } catch (e) {} showBest(); }
+    draw();
+  };
+
+  const step = t => {
+    const dt = Math.min(0.05, (t - last) / 1000); last = t;
+    const target = power ? 6 : -14;
+    st.vy += (target - st.vy) * Math.min(1, dt * 1.3);
+    st.x += SPEED * dt; st.alt += st.vy * dt;
+    const fpm = Math.round(-st.vy * 60);
+    hAlt.textContent = Math.max(0, Math.round(st.alt)) + ' ft'; hVs.textContent = (fpm > 0 ? fpm : 0) + ' fpm';
+    if (st.alt <= 0) {
+      st.alt = 0;
+      if (st.x < THR) return finish('Short of the runway. That one\'s a go-around.', null);
+      st.res = {td: st.x};
+      const sink = Math.max(0, fpm);
+      const grade = sink < 150 ? 'Greaser! Smooth as it gets.' : sink < 350 ? 'Solid landing. Your instructor nods.' : sink < 650 ? 'Firm landing. Passengers noticed.' : 'Hard landing. Someone should check the gear.';
+      return finish(grade + ' ' + sink + ' fpm at touchdown.', sink);
+    }
+    if (st.x > END - 150) return finish('Floated too long and ran out of runway. Go around.', null);
+    if (st.alt > YMAX) return finish('Way too high. Go around and try a steadier approach.', null);
+    draw(); raf = requestAnimationFrame(step);
+  };
+
+  const start = () => {
+    reset(); st.res = null; bStart.textContent = 'Restart'; msg.textContent = 'On approach. Watch the PAPI.';
+    cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(step); cv.focus({preventScroll: true});
+  };
+  const setP = on => { power = on; bPow.setAttribute('aria-pressed', String(on)); };
+  bStart.addEventListener('click', start);
+  ['pointerdown'].forEach(ev => { bPow.addEventListener(ev, e => { e.preventDefault(); if (!raf) start(); setP(true); }); cv.addEventListener(ev, e => { e.preventDefault(); if (!raf) start(); setP(true); }); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => { bPow.addEventListener(ev, () => setP(false)); cv.addEventListener(ev, () => setP(false)); });
+  window.addEventListener('pointerup', () => setP(false));
+  cv.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); if (!raf) start(); setP(true); } });
+  cv.addEventListener('keyup', e => { if (e.code === 'Space') setP(false); });
+  bPow.addEventListener('keydown', e => { if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); if (!raf) start(); setP(true); } });
+  bPow.addEventListener('keyup', e => { if (e.code === 'Space' || e.code === 'Enter') setP(false); });
+  const gameResize = new ResizeObserver(size); gameResize.observe(cv);
+}
+</script>
+</body>
+</html>
